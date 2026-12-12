@@ -166,13 +166,37 @@
       margin-bottom: 10px;
     }
 
+    @keyframes heroTitleShimmer {
+      0% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
     .hero h1 {
       font-family: 'Fredoka', 'Nunito', sans-serif;
       font-size: clamp(1.85rem, 3.5vw, 2.7rem);
       font-weight: 700;
       line-height: 1.15;
-      color: #ffffff;
-      text-shadow: 0 3px 0 rgba(6, 78, 59, 0.45);
+      background-image: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #fef08a 18%,
+        #67e8f9 32%,
+        #ffffff 50%,
+        #fef08a 68%,
+        #67e8f9 82%,
+        #ffffff 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: heroTitleShimmer 4.5s linear infinite;
+      filter: drop-shadow(0 3px 0 rgba(6, 78, 59, 0.45));
       margin-bottom: 8px;
     }
 
@@ -196,20 +220,22 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #047857 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.72);
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.32);
       padding: 8px 14px;
       border-radius: 16px;
       color: #ffffff;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .student-pill:hover {
-      background: rgba(255, 255, 255, 0.25);
+      filter: brightness(1.08);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.42);
     }
 
     .student-pill-name {
@@ -219,8 +245,9 @@
 
     .btn-guide {
       appearance: none;
-      border: 2px solid rgba(253, 224, 71, 0.7);
-      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(254, 240, 138, 0.85);
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #b45309 100%);
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.32);
       color: #ffffff;
       font-family: 'Fredoka', 'Nunito', sans-serif;
       font-size: 0.95rem;
@@ -231,18 +258,20 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-guide:hover {
-      background: rgba(255, 255, 255, 0.24);
+      filter: brightness(1.08);
       transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.42);
     }
 
     .btn-fullscreen {
       appearance: none;
-      border: 2px solid rgba(125, 211, 252, 0.78);
-      background: rgba(2, 132, 199, 0.78);
+      border: 2px solid rgba(125, 211, 252, 0.85);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #2563eb 100%);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32);
       color: #ffffff;
       font-family: 'Fredoka', 'Nunito', sans-serif;
       font-size: 0.92rem;
@@ -253,16 +282,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-fullscreen:hover {
-      background: #0284c7;
+      filter: brightness(1.08);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.42);
     }
 
     .btn-fullscreen.active {
-      background: rgba(15, 118, 110, 0.92);
+      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
       border-color: rgba(253, 224, 71, 0.85);
     }
 
@@ -1269,8 +1299,9 @@
 
     .btn-logout {
       appearance: none;
-      border: 2px solid rgba(254, 202, 202, 0.8);
-      background: rgba(220, 38, 38, 0.85);
+      border: 2px solid rgba(254, 202, 202, 0.85);
+      background: linear-gradient(135deg, #f43f5e 0%, #dc2626 55%, #b91c1c 100%);
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.32);
       color: #ffffff;
       font-family: 'Fredoka', 'Nunito', sans-serif;
       font-size: 0.92rem;
@@ -1281,12 +1312,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-logout:hover {
-      background: #dc2626;
+      filter: brightness(1.08);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.42);
     }
 
     .btn-danger {
@@ -1647,7 +1679,7 @@
       <div class="modal-body">
         <p>Masukkan nama lengkapmu sebagai data resmi yang akan dicetak pada keempat sertifikat penghargaan.</p>
         <div class="form-group">
-          <label for="input-student-name">Nama Lengkap Siswa</label>
+          <label for="input-student-name">Nama Lengkap Murid</label>
           <input type="text" id="input-student-name" class="form-input" placeholder="Contoh: Ahmad Fauzan" maxlength="60" />
           <span class="form-error" id="name-error">Nama lengkap wajib diisi terlebih dahulu.</span>
         </div>
@@ -1797,6 +1829,7 @@
             <h5>⚙️ Teknologi &amp; Alat Pengembangan</h5>
             <p><strong>Asisten AI:</strong> Dikembangkan dengan bantuan Google Gemini dan Claude (untuk perancangan alur pedagogis, pemrograman kode interaktif, dan pemodelan visual 3D).</p>
             <p><strong>Teknologi Web:</strong> HTML5, CSS3, JavaScript, serta pustaka grafis 3D Three.js dalam format aplikasi web tunggal (single-file web app).</p>
+            <p><strong>Publikasi:</strong> melalui GitHub (GitHub Pages) dan Google Sites (Responsif untuk Papan Interaktif Digital/PID, Laptop, Tablet, dan Ponsel Android/iOS)</p>
           </div>
         </div>
       </div>
